@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Tumhari asali key lagadi hai 
-const genAI = new GoogleGenerativeAI("AIzaSyDrWM-2nVuz-JmUrEl7u2SURAA0Is2Ul-s");
+const genAI = new GoogleGenerativeAI("AIzaSyD097ZGgRijKbLQb3pUfndplK9usPYFWsg");
 
 export const analyzeImage = async (base64String: string) => {
   console.log("🧠 1. AI Engine Started with Aggressive Logic & Pricing...");
@@ -51,9 +51,15 @@ export const analyzeImage = async (base64String: string) => {
       },
     ]);
 
-    const responseText = result.response.text();
-    const cleanedJson = responseText.replace(/```json|```/g, "").trim();
-    return JSON.parse(cleanedJson);
+    let responseText = result.response.text();
+    
+    // 🛡️ JSON Purifier: AI agar kachra text bhej de toh usko saaf karke sirf JSON nikalega
+    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      responseText = jsonMatch[0];
+    }
+    
+    return JSON.parse(responseText);
 
   } catch (error) {
     console.error("🚨 AI Analysis Error (GEMINI):", error);
@@ -97,9 +103,15 @@ export const analyzeVoiceText = async (spokenText: string) => {
       }
     `;
     const result = await model.generateContent(prompt);
-    const responseText = result.response.text();
-    const cleanedJson = responseText.replace(/```json|```/g, "").trim();
-    return JSON.parse(cleanedJson);
+    let responseText = result.response.text();
+    
+    // 🛡️ JSON Purifier
+    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      responseText = jsonMatch[0];
+    }
+    
+    return JSON.parse(responseText);
   } catch (error) {
     console.error("🚨 Voice AI Error:", error);
     throw error;
@@ -126,9 +138,15 @@ export const generateRecipe = async (ingredients: string[]) => {
       }
     `;
     const result = await model.generateContent(prompt);
-    const responseText = result.response.text();
-    const cleanedJson = responseText.replace(/```json|```/g, "").trim();
-    return JSON.parse(cleanedJson);
+    let responseText = result.response.text();
+    
+    // 🛡️ JSON Purifier
+    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      responseText = jsonMatch[0];
+    }
+    
+    return JSON.parse(responseText);
   } catch (error) {
     console.error("🚨 AI Chef Error:", error);
     throw error;
