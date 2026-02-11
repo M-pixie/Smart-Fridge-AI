@@ -215,7 +215,7 @@ export default function SmartFridgeDashboard() {
   };
 
   const startVoiceRecognition = () => {
-    const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
       showAlert("Voice recognition is not supported in this browser. Please use Chrome.", "warning");
       return;
